@@ -1,63 +1,80 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}AviaClone{% endblock %}</title>
-
-  <!-- Подключаем TailwindCSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Настраиваем цвета Tailwind -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sky: {
-              light: '#E0F7FF',
-              DEFAULT: '#38BDF8',
-              dark: '#0284C7'
-            },
-            orange: {
-              DEFAULT: '#FB923C'
-            }
-          }
-        }
-      }
-    }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}FarAway.kg{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background: linear-gradient(to top, #e0f7ff, #ffffff); min-height: 100vh; }
+        .navbar-brand { font-weight: bold; color: #1e3c72; }
+        .btn-rounded { border-radius: 50px; }
+        .ticket-card:hover { transform: translateY(-5px); transition: all 0.3s; box-shadow: 0 15px 30px rgba(0,0,0,0.25); }
+        .favorite { color: red; }
+    </style>
 </head>
-<body class="bg-sky-light min-h-screen flex flex-col font-sans text-gray-800">
-
-  <!-- Навбар -->
-  <header class="bg-white shadow-md">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="text-2xl font-bold text-sky-dark">✈️ AviaClone</a>
-      <nav class="space-x-6">
-        <a href="{% url 'tickets_list' %}" class="text-gray-700 hover:text-sky-dark font-medium">Билеты</a>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'tickets_list' %}">FarAway.kg ✈️</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="{% url 'tickets_list' %}">Билеты</a></li>
         {% if user.is_authenticated %}
-          <span class="text-gray-500">Привет, {{ user.username }}!</span>
-          <a href="{% url 'logout' %}" class="text-orange font-medium hover:underline">Выйти</a>
+          <li class="nav-item"><span class="nav-link">Привет, {{ user.username }}!</span></li>
+          <li class="nav-item"><a class="nav-link btn btn-outline-secondary btn-rounded ms-2" href="{% url 'logout' %}">Выйти</a></li>
         {% else %}
-          <a href="{% url 'login' %}" class="text-sky-dark hover:underline">Войти</a>
-          <a href="{% url 'signup' %}" class="bg-sky-dark text-white px-4 py-2 rounded-lg hover:bg-sky-500 transition">Регистрация</a>
+          <li class="nav-item"><a class="nav-link btn btn-outline-primary btn-rounded ms-2" href="{% url 'login' %}">Войти</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-primary btn-rounded ms-2 text-white" href="{% url 'signup' %}">Регистрация</a></li>
         {% endif %}
-      </nav>
+        <li class="nav-item ms-3">
+          <button type="button" class="btn btn-info btn-rounded" data-bs-toggle="modal" data-bs-target="#helpModal">Помощь</button>
+        </li>
+      </ul>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <!-- Контент -->
-  <main class="flex-grow max-w-5xl mx-auto px-6 py-10">
+<!-- Модал Помощь -->
+<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="helpModalLabel">Связаться с нами</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>WhatsApp:</strong></p>
+        <ul class="list-unstyled">
+          <li><a href="https://wa.me/996709230204" target="_blank" class="text-success">+996 709 230 204 (Айжаркын)</a></li>
+          <li><a href="https://wa.me/996999011166" target="_blank" class="text-success">+996 999 011 166 (Айсара)</a></li>
+          <li><a href="https://wa.me/996504166055" target="_blank" class="text-success">+996 504 166 055 (Айдар)</a></li>
+        </ul>
+        <p><strong>Позвонить:</strong></p>
+        <ul class="list-unstyled">
+          <li><a href="tel:+996709230204" class="text-primary">+996 709 230 204 (Айжаркын)</a></li>
+          <li><a href="tel:+996999011166" class="text-primary">+996 999 011 166 (Айсара)</a></li>
+          <li><a href="tel:+996504166055" class="text-primary">+996 504 166 055 (Айдар)</a></li>
+        </ul>
+        <p>Email: <a href="mailto:info@faraway.kg">info@faraway.kg</a></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-rounded" data-bs-dismiss="modal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
     {% block content %}{% endblock %}
-  </main>
-
-  <!-- Подвал -->
-  <footer class="bg-white border-t mt-10">
-    <div class="max-w-6xl mx-auto px-6 py-4 text-center text-gray-500 text-sm">
-      © 2025 AviaClone — путешествуй легко 🌤️
-    </div>
-  </footer>
+</div>
 
 </body>
 </html>
